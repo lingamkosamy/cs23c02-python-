@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -199,6 +200,31 @@
   .instructor-card h3{ font-family:'Space Grotesk',sans-serif; font-size:1.15rem; }
   .instructor-card p{ color:#B9C9E2; font-size:0.9rem; margin-top:4px; }
 
+
+  /* ---------- DOWNLOADS ---------- */
+  .downloads-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;
+  }
+  .download-card{
+    border:1px solid #C7D5EC; background:#F0F4FA; padding:24px;
+    display:flex; flex-direction:column; justify-content:space-between; gap:18px;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .download-card:hover{ transform:translateY(-3px); box-shadow:0 8px 20px rgba(10,37,64,.10); }
+  .download-type{
+    font-family:'IBM Plex Mono',monospace; font-size:.68rem; letter-spacing:.1em;
+    color:var(--rivet); text-transform:uppercase; margin-bottom:7px;
+  }
+  .download-card h3{ font-size:1.05rem; margin-bottom:6px; }
+  .download-card p{ color:var(--steel); font-size:.88rem; }
+  .download-btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    background:var(--navy); color:var(--paper); text-decoration:none;
+    padding:10px 16px; font-family:'IBM Plex Mono',monospace; font-size:.78rem;
+    border:1px solid var(--navy); width:max-content;
+  }
+  .download-btn:hover{ background:var(--grid-blue); color:var(--py-yellow); }
+
   footer{
     border-top:1px solid #D7DEE8; padding:28px 24px;
     text-align:center; font-size:0.8rem; color:var(--steel);
@@ -206,7 +232,7 @@
   }
 
   @media (max-width:720px){
-    .overview-grid, .books-grid{ grid-template-columns:1fr; }
+    .overview-grid, .books-grid, .downloads-grid{ grid-template-columns:1fr; }
     .tb-row{ flex-direction:column; }
     .tb-cell{ border-right:none; border-bottom:1px solid var(--navy); }
     .tb-cell:last-child{ border-bottom:none; }
@@ -230,6 +256,7 @@
       <li><a href="#co-po">CO–PO Map</a></li>
       <li><a href="#books">Books</a></li>
       <li><a href="#instructor">Instructor</a></li>
+      <li><a href="#downloads">Downloads</a></li>
     </ul>
   </nav>
 </header>
@@ -406,9 +433,36 @@
   </div>
 </section>
 
+
+<section id="downloads">
+  <div class="section-head">
+    <span class="kicker">05 / Downloads</span>
+    <h2>Course materials</h2>
+  </div>
+  <div class="divider"></div>
+  <div class="downloads-grid">
+    <article class="download-card">
+      <div>
+        <div class="download-type">PowerPoint · PPTX</div>
+        <h3>Structured Programming with Python</h3>
+        <p>Full presentation covering problem-solving, flowcharts, Python syntax, control structures, functions, data structures, modules, exceptions and problem-solving techniques.</p>
+      </div>
+      <a class="download-btn" href="python_structured_programming_full.pptx" download>Download PPTX →</a>
+    </article>
+    <article class="download-card">
+      <div>
+        <div class="download-type">Book · PDF</div>
+        <h3>Python Crash Course</h3>
+        <p>Project-based Python reference covering programming basics, lists, dictionaries, loops, functions, classes, files, testing, data visualization and web applications.</p>
+      </div>
+      <a class="download-btn" href="Python-Crash-Course.pdf" download>Download PDF →</a>
+    </article>
+  </div>
+</section>
+
 <section id="instructor">
   <div class="section-head">
-    <span class="kicker">05 / Faculty</span>
+    <span class="kicker">06 / Faculty</span>
     <h2>Course instructor</h2>
   </div>
   <div class="divider"></div>
