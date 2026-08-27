@@ -9,10 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-<script type="text/javascript"
-src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=mPehXrv0EVYLGmxGCEl1w7Qv0yuAfB9mqlSv5q2Q5dwWNrE45vKuihcehvabRHh2AU2rLbnwnhsWjLgNIQWosSYx1tNEE5FSl6-xpQLrVAM"
-charset="UTF-8"></script>
-
 <style>
 
 :root{
@@ -39,7 +35,7 @@ html{
 body{
   background:var(--paper);
   color:var(--navy);
-  font-family:'IBM Plex Sans', sans-serif;
+  font-family:'IBM Plex Sans',sans-serif;
   line-height:1.6;
 }
 
@@ -47,11 +43,11 @@ h1,
 h2,
 h3,
 .display{
-  font-family:'Space Grotesk', sans-serif;
+  font-family:'Space Grotesk',sans-serif;
 }
 
 .mono{
-  font-family:'IBM Plex Mono', monospace;
+  font-family:'IBM Plex Mono',monospace;
 }
 
 a{
@@ -134,6 +130,7 @@ nav ul{
   list-style:none;
   display:flex;
   gap:28px;
+  flex-wrap:wrap;
 }
 
 nav a{
@@ -177,7 +174,7 @@ nav a:focus-visible{
   align-items:center;
   gap:8px;
 
-  font-family:'IBM Plex Mono', monospace;
+  font-family:'IBM Plex Mono',monospace;
   font-size:0.78rem;
   letter-spacing:0.12em;
   text-transform:uppercase;
@@ -194,7 +191,7 @@ nav a:focus-visible{
 }
 
 .hero h1{
-  font-size:clamp(2rem, 4.5vw, 3.2rem);
+  font-size:clamp(2rem,4.5vw,3.2rem);
   color:var(--paper);
   font-weight:700;
   line-height:1.12;
@@ -209,7 +206,9 @@ nav a:focus-visible{
 }
 
 
-/* Engineering drawing title block */
+/* =========================================================
+   ENGINEERING DRAWING TITLE BLOCK
+   ========================================================= */
 
 .title-block{
   margin-top:44px;
@@ -242,7 +241,7 @@ nav a:focus-visible{
 }
 
 .tb-label{
-  font-family:'IBM Plex Mono', monospace;
+  font-family:'IBM Plex Mono',monospace;
   font-size:0.66rem;
   letter-spacing:0.08em;
   text-transform:uppercase;
@@ -288,7 +287,7 @@ section{
 }
 
 .kicker{
-  font-family:'IBM Plex Mono', monospace;
+  font-family:'IBM Plex Mono',monospace;
   font-size:0.72rem;
   color:var(--rivet);
   letter-spacing:0.12em;
@@ -429,7 +428,7 @@ table{
   width:100%;
   min-width:760px;
 
-  font-family:'IBM Plex Mono', monospace;
+  font-family:'IBM Plex Mono',monospace;
   font-size:0.8rem;
 }
 
@@ -526,6 +525,118 @@ tbody tr:last-child td:first-child{
 
 
 /* =========================================================
+   DOWNLOADS
+   ========================================================= */
+
+.downloads-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.download-card{
+  border:1px solid #C7D5EC;
+  background:#F0F4FA;
+
+  padding:24px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
+
+  min-height:245px;
+
+  transition:
+    transform .2s,
+    box-shadow .2s;
+}
+
+.download-card:hover{
+  transform:translateY(-3px);
+
+  box-shadow:
+    0 8px 20px rgba(10,37,64,.10);
+}
+
+.download-type{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.68rem;
+  letter-spacing:.1em;
+
+  color:var(--rivet);
+
+  text-transform:uppercase;
+
+  margin-bottom:7px;
+}
+
+.download-card h3{
+  font-size:1.05rem;
+  margin-bottom:8px;
+  line-height:1.35;
+}
+
+.download-card p{
+  color:var(--steel);
+  font-size:.88rem;
+}
+
+.download-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  background:var(--navy);
+  color:var(--paper);
+
+  text-decoration:none;
+
+  padding:10px 16px;
+
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.78rem;
+
+  border:1px solid var(--navy);
+
+  width:max-content;
+
+  transition:
+    background .2s,
+    color .2s;
+}
+
+.download-btn:hover{
+  background:var(--grid-blue);
+  color:var(--py-yellow);
+}
+
+
+/* =========================================================
+   DOWNLOAD GROUP LABEL
+   ========================================================= */
+
+.download-group{
+  grid-column:1/-1;
+
+  margin-top:16px;
+  margin-bottom:4px;
+
+  padding:12px 16px;
+
+  background:var(--navy);
+  color:var(--paper);
+
+  border-left:5px solid var(--py-yellow);
+
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.78rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+
+/* =========================================================
    INSTRUCTOR
    ========================================================= */
 
@@ -575,87 +686,6 @@ tbody tr:last-child td:first-child{
 
 
 /* =========================================================
-   DOWNLOADS
-   ========================================================= */
-
-.downloads-grid{
-  display:grid;
-  grid-template-columns:repeat(2, 1fr);
-  gap:20px;
-}
-
-.download-card{
-  border:1px solid #C7D5EC;
-  background:#F0F4FA;
-
-  padding:24px;
-
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:18px;
-
-  transition:
-    transform .2s,
-    box-shadow .2s;
-}
-
-.download-card:hover{
-  transform:translateY(-3px);
-
-  box-shadow:
-    0 8px 20px rgba(10,37,64,.10);
-}
-
-.download-type{
-  font-family:'IBM Plex Mono',monospace;
-  font-size:.68rem;
-  letter-spacing:.1em;
-
-  color:var(--rivet);
-
-  text-transform:uppercase;
-
-  margin-bottom:7px;
-}
-
-.download-card h3{
-  font-size:1.05rem;
-  margin-bottom:6px;
-}
-
-.download-card p{
-  color:var(--steel);
-  font-size:.88rem;
-}
-
-.download-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-
-  background:var(--navy);
-  color:var(--paper);
-
-  text-decoration:none;
-
-  padding:10px 16px;
-
-  font-family:'IBM Plex Mono',monospace;
-  font-size:.78rem;
-
-  border:1px solid var(--navy);
-
-  width:max-content;
-}
-
-.download-btn:hover{
-  background:var(--grid-blue);
-  color:var(--py-yellow);
-}
-
-
-/* =========================================================
    FOOTER
    ========================================================= */
 
@@ -677,12 +707,29 @@ footer{
    RESPONSIVE DESIGN
    ========================================================= */
 
+@media (max-width:900px){
+
+  nav{
+    flex-direction:column;
+    gap:12px;
+  }
+
+  nav ul{
+    justify-content:center;
+  }
+
+}
+
 @media (max-width:720px){
 
   .overview-grid,
   .books-grid,
   .downloads-grid{
     grid-template-columns:1fr;
+  }
+
+  .download-group{
+    grid-column:auto;
   }
 
   .tb-row{
@@ -706,6 +753,11 @@ footer{
     font-size:0.78rem;
   }
 
+  .module{
+    grid-template-columns:55px 1fr;
+    gap:16px;
+  }
+
 }
 
 
@@ -713,10 +765,14 @@ footer{
    REDUCED MOTION
    ========================================================= */
 
-@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion:reduce){
 
   html{
     scroll-behavior:auto;
+  }
+
+  .download-card{
+    transition:none;
   }
 
 }
@@ -759,11 +815,11 @@ footer{
       </li>
 
       <li>
-        <a href="#instructor">Instructor</a>
+        <a href="#downloads">Downloads</a>
       </li>
 
       <li>
-        <a href="#downloads">Downloads</a>
+        <a href="#instructor">Instructor</a>
       </li>
 
     </ul>
@@ -1238,7 +1294,6 @@ footer{
           <td>-</td>
         </tr>
 
-
         <tr>
           <td>2</td>
           <td>2</td>
@@ -1257,7 +1312,6 @@ footer{
           <td>1</td>
           <td>-</td>
         </tr>
-
 
         <tr>
           <td>3</td>
@@ -1278,7 +1332,6 @@ footer{
           <td>-</td>
         </tr>
 
-
         <tr>
           <td>4</td>
           <td>2</td>
@@ -1298,7 +1351,6 @@ footer{
           <td>-</td>
         </tr>
 
-
         <tr>
           <td>5</td>
           <td>2</td>
@@ -1317,7 +1369,6 @@ footer{
           <td>1</td>
           <td>-</td>
         </tr>
-
 
         <tr>
           <td>Avg</td>
@@ -1544,6 +1595,15 @@ footer{
   <div class="downloads-grid">
 
 
+    <!-- =====================================================
+         MAIN COURSE MATERIALS
+         ===================================================== -->
+
+    <div class="download-group">
+      Main Course Materials
+    </div>
+
+
     <!-- PPTX -->
 
     <article class="download-card">
@@ -1566,7 +1626,6 @@ footer{
         </p>
 
       </div>
-
 
       <a
         class="download-btn"
@@ -1601,7 +1660,6 @@ footer{
         </p>
 
       </div>
-
 
       <a
         class="download-btn"
@@ -1638,13 +1696,343 @@ footer{
 
       </div>
 
-
       <a
         class="download-btn"
         href="https://lingamkosamy.github.io/cs23c02-python-/UNIT_1_PYTHON.pdf"
         download
       >
         Download PDF →
+      </a>
+
+    </article>
+
+
+    <!-- PYTHON PROGRAMMING -->
+
+    <article class="download-card">
+
+      <div>
+
+        <div class="download-type">
+          Reference Material · PDF
+        </div>
+
+        <h3>
+          Python Programming
+        </h3>
+
+        <p>
+          Python programming reference material for
+          course study, programming concepts and
+          practical learning.
+        </p>
+
+      </div>
+
+      <a
+        class="download-btn"
+        href="https://lingamkosamy.github.io/cs23c02-python-/Python%20Programming.pdf"
+        download
+      >
+        Download PDF →
+      </a>
+
+    </article>
+
+
+    <!-- PYTHON PROGRAMMING 2 -->
+
+    <article class="download-card">
+
+      <div>
+
+        <div class="download-type">
+          Reference Material · PDF
+        </div>
+
+        <h3>
+          Python Programming – 2
+        </h3>
+
+        <p>
+          Additional Python programming reference material
+          for extended course study and practice.
+        </p>
+
+      </div>
+
+      <a
+        class="download-btn"
+        href="https://lingamkosamy.github.io/cs23c02-python-/Python%20Programming%20-%202.pdf"
+        download
+      >
+        Download PDF →
+      </a>
+
+    </article>
+
+
+    <!-- =====================================================
+         JUPYTER NOTEBOOK MATERIALS
+         ===================================================== -->
+
+    <div class="download-group">
+      Jupyter Notebook Study Materials
+    </div>
+
+
+    <!-- PYTHON BASICS -->
+
+    <article class="download-card">
+
+      <div>
+
+        <div class="download-type">
+          Jupyter Notebook · DOCX
+        </div>
+
+        <h3>
+          Python Basics
+        </h3>
+
+        <p>
+          Introductory Python programming material covering
+          the fundamental concepts required to begin
+          programming with Python.
+        </p>
+
+      </div>
+
+      <a
+        class="download-btn"
+        href="https://lingamkosamy.github.io/cs23c02-python-/Python_Basics%20-%20Jupyter%20Notebook.docx"
+        download
+      >
+        Download DOCX →
+      </a>
+
+    </article>
+
+
+    <!-- OPERATORS -->
+
+    <article class="download-card">
+
+      <div>
+
+        <div class="download-type">
+          Jupyter Notebook · DOCX
+        </div>
+
+        <h3>
+          Operators
+        </h3>
+
+        <p>
+          Study material covering Python operators and
+          their use in expressions and programming problems.
+        </p>
+
+      </div>
+
+      <a
+        class="download-btn"
+        href="https://lingamkosamy.github.io/cs23c02-python-/Operators%20-%20Jupyter%20Notebook.docx"
+        download
+      >
+        Download DOCX →
+      </a>
+
+    </article>
+
+
+    <!-- CONTROL STATEMENTS -->
+
+    <article class="download-card">
+
+      <div>
+
+        <div class="download-type">
+          Jupyter Notebook · DOCX
+        </div>
+
+        <h3>
+          Control Statements
+        </h3>
+
+        <p>
+          Material covering control statements and the
+          structured execution of Python programs.
+        </p>
+
+      </div>
+
+      <a
+        class="download-btn"
+        href="https://lingamkosamy.github.io/cs23c02-python-/Control%20Statements%20-%20Jupyter%20Notebook.docx"
+        download
+      >
+        Download DOCX →
+      </a>
+
+    </article>
+
+
+    <!-- FUNCTIONS -->
+
+    <article class="download-card">
+
+      <div>
+
+        <div class="download-type">
+          Jupyter Notebook · DOCX
+        </div>
+
+        <h3>
+          Functions
+        </h3>
+
+        <p>
+          Study material on Python functions and their
+          application in modular programming.
+        </p>
+
+      </div>
+
+      <a
+        class="download-btn"
+        href="https://lingamkosamy.github.io/cs23c02-python-/Functions%20-%20Jupyter%20Notebook.docx"
+        download
+      >
+        Download DOCX →
+      </a>
+
+    </article>
+
+
+    <!-- BUILT-IN FUNCTIONS -->
+
+    <article class="download-card">
+
+      <div>
+
+        <div class="download-type">
+          Jupyter Notebook · DOCX
+        </div>
+
+        <h3>
+          Notable Built-In Functions in Python
+        </h3>
+
+        <p>
+          Reference material introducing notable built-in
+          functions available in Python programming.
+        </p>
+
+      </div>
+
+      <a
+        class="download-btn"
+        href="https://lingamkosamy.github.io/cs23c02-python-/Notable%20Built-In%20Functions%20in%20Python%20-%20Jupyter%20Notebook.docx"
+        download
+      >
+        Download DOCX →
+      </a>
+
+    </article>
+
+
+    <!-- SEQUENCE LISTS -->
+
+    <article class="download-card">
+
+      <div>
+
+        <div class="download-type">
+          Jupyter Notebook · DOCX
+        </div>
+
+        <h3>
+          Sequence Lists
+        </h3>
+
+        <p>
+          Study material focusing on Python list sequences
+          and their programming applications.
+        </p>
+
+      </div>
+
+      <a
+        class="download-btn"
+        href="https://lingamkosamy.github.io/cs23c02-python-/Sequence%20Lists%20-%20Jupyter%20Notebook.docx"
+        download
+      >
+        Download DOCX →
+      </a>
+
+    </article>
+
+
+    <!-- TUPLE SET -->
+
+    <article class="download-card">
+
+      <div>
+
+        <div class="download-type">
+          Jupyter Notebook · DOCX
+        </div>
+
+        <h3>
+          Sequence Tuple, Set
+        </h3>
+
+        <p>
+          Study material covering tuples and sets as
+          Python collection data structures.
+        </p>
+
+      </div>
+
+      <a
+        class="download-btn"
+        href="https://lingamkosamy.github.io/cs23c02-python-/Sequence%20Tuple%2C%20Set%20-%20Jupyter%20Notebook.docx"
+        download
+      >
+        Download DOCX →
+      </a>
+
+    </article>
+
+
+    <!-- DICTIONARIES -->
+
+    <article class="download-card">
+
+      <div>
+
+        <div class="download-type">
+          Jupyter Notebook · DOCX
+        </div>
+
+        <h3>
+          Dictionaries
+        </h3>
+
+        <p>
+          Study material covering Python dictionaries
+          and their use for key-value based data handling.
+        </p>
+
+      </div>
+
+      <a
+        class="download-btn"
+        href="https://lingamkosamy.github.io/cs23c02-python-/Dictionaries%20-%20Jupyter%20Notebook.docx"
+        download
+      >
+        Download DOCX →
       </a>
 
     </article>
